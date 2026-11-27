@@ -4,6 +4,10 @@
 - Composer
 - SQLite (or MySQL)
 
+DEMO account:
+-   admin@example.com/password
+-   customer@example.com/password
+
 ## Setup
 1. `git clone <repo-url> && cd online-store`
 2. `composer install`
