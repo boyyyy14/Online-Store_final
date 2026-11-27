@@ -13,6 +13,22 @@
                     <a class="nav-link" href="{{ url('/') }}">Home</a>
                 </li>
             </ul>
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                @auth
+                    <li class="nav-item">
+                    <span class="navbar-text me-3">Hi, {{ auth()->user()->name }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button class="btn btn-outline-light btn-sm">Logout</button>
+                        </form>
+                    </li>
+                @else
+                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">Register</a></li>
+                @endauth
+            </ul>
         </div>
     </div>
 </nav>
