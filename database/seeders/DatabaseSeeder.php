@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
             'email' => 'customer@example.com',
             'role' => 'customer',
         ]);
+        
+        $this->call(CatalogSeeder::class);
     }
 }
