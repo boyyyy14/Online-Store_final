@@ -45,3 +45,17 @@
               class="form-control @error('description') is-invalid @enderror">{{ old('description', $product->description) }}</textarea>
     @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
 </div>
+
+<div class="mb-3">
+    <label class="form-label" for="image">Image (JPG, PNG or WebP, max 2 MB)</label>
+    @if ($product->image_path)
+        <div class="mb-2">
+            <img src="{{ asset('storage/' . $product->image_path) }}" alt=""
+                 class="img-thumbnail" style="max-height:120px">
+        </div>
+    @endif
+    <input id="image" name="image" type="file"
+           accept="image/jpeg,image/png,image/webp"
+           class="form-control @error('image') is-invalid @enderror">
+    @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
+</div>

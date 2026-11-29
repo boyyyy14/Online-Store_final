@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\ProductRequest;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -30,10 +31,16 @@ class ProductController extends Controller
 
     public function store(ProductRequest $request): RedirectResponse
     {
-        Product::create($request->validated());
+        $data = $request->safe()->except('image');
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Product created.');
+        if ($request->hasFile('image')) {
+            // store() generates a random hashed filename; the user's filename is never used
+            $data['image_path'] = $request->file('image')->store('products', 'public');
+        }
+
+        Product::create($data);
+
+        return redirect()->route('admin.products.index')->with('success', 'Product created.');
     }
 
     public function edit(Product $product): View
@@ -46,17 +53,30 @@ class ProductController extends Controller
 
     public function update(ProductRequest $request, Product $product): RedirectResponse
     {
-        $product->update($request->validated());
+        $data = $request->safe()->except('image');
+        $oldPath = $product->image_path;
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Product updated.');
+        if ($request->hasFile('image')) {
+            $data['image_path'] = $request->file('image')->store('products', 'public');
+        }
+
+        $product->update($data);
+
+        if (isset($data['image_path']) && $oldPath !== null) {
+            Storage::disk('public')->delete($oldPath);
+        }
+
+        return redirect()->route('admin.products.index')->with('success', 'Product updated.');
     }
 
     public function destroy(Product $product): RedirectResponse
     {
         $product->delete();
 
-        return redirect()->route('admin.products.index')
-            ->with('success', 'Product deleted.');
+        if ($product->image_path !== null) {
+            Storage::disk('public')->delete($product->image_path);
+        }
+
+        return redirect()->route('admin.products.index')->with('success', 'Product deleted.');
     }
 }
