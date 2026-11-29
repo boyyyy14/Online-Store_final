@@ -17,6 +17,12 @@
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('cart.index') }}">
+                        <i class="bi bi-cart"></i> Cart
+                        <span id="cart-count" class="badge text-bg-warning">{{ $cartCount }}</span>
+                    </a>
+                </li>
                 @auth
                     @if (auth()->user()->isAdmin())
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>
