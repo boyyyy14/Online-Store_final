@@ -65,7 +65,7 @@
 
     <div class="text-end mt-3">
         <a href="{{ route('products.index') }}" class="btn btn-link">Continue shopping</a>
-        <a href="{{ route('checkout.create') }}" class="btn btn-success">Proceed to checkout</a>
+        <a href="#" class="btn btn-success disabled" aria-disabled="true">Proceed to checkout</a>
     </div>
 @endif
 @endsection
