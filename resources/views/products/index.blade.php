@@ -48,6 +48,7 @@
                         </p>
                         <a href="{{ route('products.show', $product) }}"
                            class="btn btn-outline-primary mt-auto">View details</a>
+                        <div class="mt-2">@include('partials.add-to-cart', ['product' => $product])</div>
                     </div>
                 </div>
             </div>
