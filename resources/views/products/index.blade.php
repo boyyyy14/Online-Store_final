@@ -3,6 +3,27 @@
 
 @section('content')
     <h1 class="h3 mb-4">Products</h1>
+    <form method="GET" action="{{ route('products.index') }}" class="row g-2 mb-4">
+        <div class="col-md-5">
+            <input type="search" name="q" value="{{ $filters['q'] ?? '' }}"
+                   class="form-control" placeholder="Search products...">
+        </div>
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All categories</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}"
+                        @selected((int) ($filters['category'] ?? 0) === $category->id)>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1">Filter</button>
+            <a href="{{ route('products.index') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
 
     <div class="row g-4">
         @forelse ($products as $product)
