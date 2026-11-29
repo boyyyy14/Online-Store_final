@@ -7,6 +7,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Builder;
 
 class Product extends Model
 {
@@ -27,5 +28,22 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if ($term === null || $term === '') {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($term): void {
+            $q->where('name', 'like', '%' . $term . '%')
+            ->orWhere('description', 'like', '%' . $term . '%');
+        });
+    }
+
+    public function scopeInCategory(Builder $query, ?int $categoryId): Builder
+    {
+        return $categoryId === null ? $query : $query->where('category_id', $categoryId);
     }
 }
