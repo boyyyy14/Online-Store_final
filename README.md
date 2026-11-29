@@ -18,5 +18,7 @@ DEMO account:
 7. `php artisan storage:link`
 8. `php artisan serve`
 
+
 ## Tests
 `php artisan test`
+`php artisan storage:link`
