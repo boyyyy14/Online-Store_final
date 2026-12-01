@@ -71,6 +71,9 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
+        if ($product->orderItems()->exists()) {
+            return back()->with('error', 'This product appears in past orders and cannot be deleted. Set its stock to 0 instead.');
+        }
         $product->delete();
 
         if ($product->image_path !== null) {
