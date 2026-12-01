@@ -27,6 +27,7 @@
                     @if (auth()->user()->isAdmin())
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>
                     @endif
+                    <li class="nav-item"><a class="nav-link" href="{{ route('orders.index') }}">My orders</a></li>
                     <li class="nav-item">
                     <span class="navbar-text me-3">Hi, {{ auth()->user()->name }}</span>
                     </li>
