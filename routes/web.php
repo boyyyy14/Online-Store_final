@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 
 
 
@@ -54,4 +55,5 @@ Route::middleware(['auth', 'admin'])
         Route::view('/', 'admin.dashboard')->name('dashboard');
         Route::resource('products', AdminProductController::class)->except('show');
         Route::resource('categories', AdminCategoryController::class)->except('show');
+        Route::resource('orders', AdminOrderController::class)->only(['index', 'show', 'update']);
     });
