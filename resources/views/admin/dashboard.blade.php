@@ -10,5 +10,8 @@
     <a href="{{ route('admin.categories.index') }}" class="list-group-item list-group-item-action">
         <i class="bi bi-tags"></i> Manage categories
     </a>
+    <a href="{{ route('admin.orders.index') }}" class="list-group-item list-group-item-action">
+        <i class="bi bi-receipt"></i> View orders
+    </a>
 </div>
 @endsection
