@@ -9,6 +9,7 @@ use App\Services\Cart;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Http\JsonResponse;
 
 class CartController extends Controller
 {
@@ -22,19 +23,29 @@ class CartController extends Controller
         ]);
     }
 
-    public function store(Request $request, Product $product, Cart $cart): RedirectResponse
+    public function store(Request $request, Product $product, Cart $cart): RedirectResponse|JsonResponse
     {
         $data = $request->validate([
-            'quantity' => ['nullable', 'integer', 'min:1', 'max:99'],
-        ]);
+        'quantity' => ['nullable', 'integer', 'min:1', 'max:99'],
+    ]);
 
-        if ($product->stock < 1) {
-            return back()->with('error', 'This product is out of stock.');
+        $inStock = $product->stock > 0;
+
+        if ($inStock) {
+            $cart->add($product, (int) ($data['quantity'] ?? 1));
         }
 
-        $cart->add($product, (int) ($data['quantity'] ?? 1));
+        $message = $inStock ? "{$product->name} added to cart." : 'This product is out of stock.';
 
-        return back()->with('success', "{$product->name} added to cart.");
+        if ($request->wantsJson()) {
+            return response()->json([
+                'ok' => $inStock,
+                'message' => $message,
+                'count' => $cart->count(),
+            ], $inStock ? 200 : 422);
+        }
+
+        return back()->with($inStock ? 'success' : 'error', $message);
     }
 
     public function update(Request $request, Product $product, Cart $cart): RedirectResponse
