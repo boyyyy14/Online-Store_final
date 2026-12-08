@@ -2,7 +2,7 @@
 ## Requirements
 - PHP 8.2+
 - Composer
-- SQLite (or MySQL)
+- SQLite
 
 DEMO account:
 -   admin@example.com/password
